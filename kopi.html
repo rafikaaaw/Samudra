@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kopi Kegiatan</title>
+<style>
+:root{--bg:#fff;--card:#faf5ef;--br:#6f4e37;--br2:#4a3222;--tx:#2b1d14;--mut:#8a7565;--line:#eadfd3;--ac:#c8a27a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b130e;--card:#2a1d15;--br:#c8a27a;--br2:#e6cfb3;--tx:#f3e9de;--mut:#a89583;--line:#3b2b20;--ac:#8a6240}}
+:root[data-theme="dark"]{--bg:#1b130e;--card:#2a1d15;--br:#c8a27a;--br2:#e6cfb3;--tx:#f3e9de;--mut:#a89583;--line:#3b2b20;--ac:#8a6240}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font-family:Georgia,'Segoe UI',serif;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;position:relative}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;color:var(--br)}
+button{font:inherit;cursor:pointer}
+.ic{background:none;border:0;font-size:24px;color:var(--br);padding:4px 8px}
+main{flex:1;overflow-y:auto;padding:16px}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.hero{background:var(--br);color:#fff;border:0}
+.hero,.hero h3,.hero .ev,.hero q{color:#fff}.hero{background:#6f4e37}
+.hero h3{margin:0 0 8px;font-size:14px;opacity:.85}
+.hero .ev{font-size:14px;margin:4px 0}
+.hero q{display:block;margin-top:10px;font-style:italic;font-size:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:10px}
+h2{font-size:16px;color:var(--br2);margin:4px 0 10px}
+.row{display:flex;gap:8px}
+input,select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{background:var(--br);color:var(--bg);border:0;border-radius:12px;padding:10px 14px}
+.btn.o{background:none;border:1px solid var(--br);color:var(--br)}
+.todo{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.todo input{flex:none;width:20px;height:20px;accent-color:var(--br)}
+.todo span{flex:1}.todo.d span{text-decoration:line-through;color:var(--mut)}
+.x{background:none;border:0;color:var(--mut);font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal b{font-size:12px;color:var(--mut)}
+.cal button{aspect-ratio:1;border:0;border-radius:50%;background:none;color:var(--tx);position:relative}
+.cal .t{border:1px solid var(--br)}.cal .s{background:var(--br);color:var(--bg)}
+.cal .h::after{content:"🫘";position:absolute;bottom:-2px;right:-1px;font-size:11px}.cal .t::before{content:"☕";position:absolute;top:-5px;left:-2px;font-size:11px}.todo.d span::after{content:" 🎉";display:inline-block;text-decoration:none}
+.cn{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ev2{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ev2 i{font-style:normal;color:var(--br);min-width:52px;font-size:14px}
+.tag{font-size:11px;color:var(--mut)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--br);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:18px}
+.mem{display:flex;align-items:center;gap:10px;padding:6px 0}
+nav{display:flex;border-top:1px solid var(--line);background:var(--bg)}
+nav button{flex:1;background:none;border:0;padding:10px 0;color:var(--mut);font-size:11px}
+nav button span{display:block;font-size:20px}nav .on{color:var(--br)}
+#dr{margin-bottom:14px}
+
+
+.code{font-size:26px;letter-spacing:4px;color:var(--br);text-align:center;margin:8px 0}
+#toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:var(--br2);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:13px;display:none}
+body{font-family:'Trebuchet MS','Segoe UI',sans-serif}.card{border-radius:22px}.btn{border-radius:20px}input{border-radius:16px}
+header h1{font-family:'Chalkboard SE','Comic Sans MS','Trebuchet MS',cursive;font-size:21px}
+.mas svg{display:block;width:100%;height:auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.sm{animation:sm 2.4s ease-in-out infinite}.sm+.sm{animation-delay:1.1s}
+@keyframes sm{0%{opacity:0;transform:translateY(5px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.hero{position:relative;overflow:hidden;padding-right:96px;border-radius:26px}
+.hero .mas{position:absolute;right:10px;top:12px;width:76px}
+.hero .bn{position:absolute;opacity:.3;font-size:22px;transform:rotate(25deg)}
+.logo{width:36px}
+.empty{text-align:center;color:var(--mut);padding:18px 0}.empty .mas{width:90px;margin:0 auto 6px}
+.todo{border-bottom:2px dotted var(--line)}
+@media(prefers-reduced-motion:reduce){.mas svg,.sm{animation:none}}
+header{background:#6f4e37;border-bottom:0;box-shadow:0 2px 8px rgba(74,50,34,.25)}header h1,header .ic{color:#fff}
+main{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23a9784f' fill-opacity='.11'%3E%3Cg transform='translate(25 25) rotate(-30)'%3E%3Cellipse rx='13' ry='8.5'/%3E%3C/g%3E%3Cg transform='translate(88 58) rotate(40)'%3E%3Cellipse rx='13' ry='8.5'/%3E%3C/g%3E%3Cg transform='translate(36 96) rotate(12)'%3E%3Cellipse rx='13' ry='8.5'/%3E%3C/g%3E%3Cg transform='translate(104 108) rotate(-55)'%3E%3Cellipse rx='13' ry='8.5'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 31q13-9 25-12'/%3E%3Cpath d='M76 65q13-9 25-12'/%3E%3Cpath d='M23 99q13-8 26-6'/%3E%3Cpath d='M94 118q10-10 20-15'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}.chip{flex:none;border:1px solid var(--br);background:none;color:var(--br);border-radius:999px;padding:6px 12px;font-size:13px}.chip.on{background:var(--br);color:var(--bg)}.warn{border:1px dashed var(--ac);border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:12px}.by{font-size:11px;color:var(--mut)}
+textarea{width:100%;min-height:90px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--tx);font:inherit;margin-top:8px}.col h3{margin:10px 0 6px;font-size:14px;color:var(--br2)}.kc{display:flex;gap:4px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:6px}.kc>span{flex:1;overflow-wrap:anywhere}.kc button{background:none;border:0;color:var(--br);font-size:20px;padding:2px 8px}.kc .x{font-size:16px;color:var(--mut)}
+</style></head><body>
+<div id="app">
+<header><span class="mas logo" id="logo"></span><h1>Kopi Kegiatan</h1></header>
+<main>
+<section class="tab on" id="t0">
+ <div class="card hero"><span class="bn" style="right:90px;bottom:8px">🫘</span><span class="bn" style="right:14px;bottom:30px">🫘</span><div class="mas" id="m1"></div><h3>📌 Penting hari ini</h3><div id="imp"></div><q id="quote"></q></div>
+ <div class="chips" id="sc0"></div>
+ <h2>To-do hari ini 🫘</h2>
+ <div class="row"><input id="ni" placeholder="Tambah kegiatan…"><button class="btn" onclick="addT()">Tambah</button></div>
+ <div id="tl"></div>
+</section>
+<section class="tab" id="t1">
+ <div class="card"><div class="cn"><button class="ic" onclick="mo(-1)">‹</button><b id="mt"></b><button class="ic" onclick="mo(1)">›</button></div>
+ <div class="cal" id="cal"></div></div>
+ <button class="btn o" style="width:100%;margin-bottom:10px" id="sync" onclick="gToggle()">🔄 Hubungkan Google Kalender</button><div id="gp"></div>
+ <div class="chips" id="sc1"></div>
+ <h2 id="dh">Jadwal</h2><div id="ev"></div>
+ <div class="row" style="margin-top:10px"><input type="time" id="et" style="flex:.6"><input id="en" placeholder="Jadwal baru"><button class="btn" onclick="addE()">+</button></div>
+</section>
+<section class="tab" id="t2">
+ <div class="chips" id="cs"></div><div id="cstat"></div>
+ <div id="cp0"><h2>Tim kolaborasi</h2><div id="grp"></div>
+  <button class="btn" style="width:100%;margin-bottom:12px" onclick="go(3);$('dr').scrollIntoView({behavior:'smooth'})">💌 Undang teman</button>
+  <p class="tag">Masukkan kode lewat tab Profil untuk bergabung ke tim lain. Isi tim hanya terbaca oleh yang punya kode.</p></div>
+ <div id="cp1"><div class="chips" id="sc2"></div><h2>🧾 Papan tim</h2>
+  <div class="row"><input id="bi" placeholder="Kartu baru…"><button class="btn" onclick="addB()">Tambah</button></div><div id="bd"></div></div>
+ <div id="cp2"><div class="chips" id="sc3"></div><h2 id="nh">📓 Catatan</h2>
+  <div class="card"><input id="nt" placeholder="Judul catatan" maxlength="80"><textarea id="nx" placeholder="Tulis catatan…" maxlength="2000"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn" onclick="saveN()">Simpan catatan</button><button class="btn o" id="nc" onclick="cancelN()" style="display:none">Batal</button></div></div>
+  <div id="nl"></div></div>
+</section>
+<section class="tab" id="t3">
+ <div class="card" style="text-align:center"><div class="mas" id="pmas" style="margin:0 auto 4px;width:90px"></div>
+ <h2 id="pn"></h2><span class="tag" id="pe"></span></div>
+ <div class="card"><h2>Ubah profil</h2><div class="row"><input id="nn" placeholder="Nama"></div><div class="row" style="margin-top:8px"><input id="ne" placeholder="Email"></div>
+ <button class="btn" style="margin-top:10px" onclick="saveP()">Simpan</button></div>
+ <div class="card"><h2>Statistik</h2><div id="st"></div></div>
+</section>
+</main>
+<nav id="nav"></nav>
+<div id="dr" class="card"><div>
+ <h2>Kolaborasi</h2>
+ <p class="tag">Kode kolaborasi saya</p><div class="code" id="my"></div>
+ <button class="btn o" style="width:100%" onclick="cp()">Salin kode</button>
+ <h2 style="margin-top:22px">💌 Undang teman</h2>
+ <p class="tag">Kirim undangan berisi kode kolaborasimu.</p>
+ <div class="row"><input id="iv" placeholder="Nama teman"><button class="btn" onclick="inv()">Undang</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn o" style="flex:1" onclick="shr()">Bagikan</button><a class="btn o" style="flex:1;text-align:center;text-decoration:none" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" style="flex:1;text-align:center;text-decoration:none" id="ml">Email</a></div>
+ <div id="il" style="margin-top:8px"></div>
+ <h2 style="margin-top:22px">Masukkan kode kolaborasi</h2>
+ <div class="row"><input id="ci" placeholder="ABCD-EFGH" maxlength="9" style="text-transform:uppercase"><button class="btn" onclick="join()">Gabung</button></div>
+ <h2 style="margin-top:22px">Kode yang saya ikuti</h2><div id="jl"></div>
+</div></div>
+<div id="toast"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=["Mulai harimu dengan secangkir semangat. ☕","Langkah kecil hari ini, hasil besar nanti.","Fokus pada progres, bukan kesempurnaan.","Kerjakan satu hal dengan sepenuh hati.","Kopi hangat, pikiran jernih, tugas selesai."];
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();let sel=key(today),vm=new Date(today.getFullYear(),today.getMonth(),1);
+const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',gen=()=>{const r=crypto.getRandomValues(new Uint8Array(8));return[...r].map(x=>AL[x%31]).join('')};
+const fc=c=>c.slice(0,4)+'-'+c.slice(4),nc=v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+let S={todos:[],events:[],board:[],notes:[],name:'Pengguna Kopi',email:'kamu@email.com',code:'',joined:[],synced:false,invited:[],ical:'',gcache:[]};
+try{const r=localStorage.getItem('kopi');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!/^[A-Z0-9]{8}$/.test(S.code))S.code=gen();
+S.events=S.events.filter(e=>!e.g);
+if(!/^[A-Z0-9]{16}$/.test(S.uid||''))S.uid=gen()+gen();
+const save=()=>{try{localStorage.setItem('kopi',JSON.stringify(S))}catch(e){}};save();const UID=S.uid;
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=[['Hari Ini','☕'],['Kalender','🍪'],['Kolaborasi','🧋'],['Profil','🥐']];
+let cur=0,scope='me',DB=true,CAN=true,csub=0,editN=null;const T={};
+function go(i){cur=i;document.querySelectorAll('.tab').forEach((e,j)=>e.classList.toggle('on',i==j));
+ $('nav').innerHTML=tabs.map((t,j)=>`<button class="${j==i?'on':''}" onclick="go(${j})"><span>${t[1]}</span>${t[0]}</button>`).join('')}
+/* kunci tim: kode -> kunci AES + id dokumen (tanpa mengungkap kode) */
+const b64=u=>btoa(String.fromCharCode(...u)),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function dk(code){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('kopi-kegiatan-v1'),iterations:100000,hash:'SHA-256'},b,384));
+ return{key:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),tid:[...bits.slice(32,48)].map(x=>x.toString(16).padStart(2,'0')).join('')}}
+async function enc(k,t){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(t))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)}
+async function dec(k,s){const u=ub(s);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12)))}
+const rid=()=>gen()+gen();
+async function api(code,method,path,body){const o=T[code];const r=await fetch('/kopi-api/'+path,{method,headers:{'x-team':o.tid,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok){const e=new Error('http');e.status=r.status;throw e}return r.json()}
+async function dlist(o,list){const out=[];for(const d of list){try{const p=JSON.parse(await dec(o.key,d.b));p.id=d.id;out.push(p)}catch(e){}}return out}
+async function poll(code){const o=T[code];if(!o||!o.key)return;if(o.busy){o.again=true;return}o.busy=true;
+ try{const j=await api(code,'GET','all'),sig=JSON.stringify(j);o.err=null;if(sig!==o.sig||!o.loaded){o.sig=sig;o.items=await dlist(o,j.items);o.members=await dlist(o,j.members);o.loaded=true}R()}catch(e){o.err='net';R()}
+ o.busy=false;if(o.again){o.again=false;poll(code)}}
+const pollAll=()=>Object.keys(T).forEach(poll);
+async function openTeam(code){if(T[code])return;const o=T[code]={items:[],members:[],loaded:false,slow:false,err:null};
+ try{const k=await dk(code);o.key=k.key;o.tid=k.tid;setTimeout(()=>{if(!o.loaded&&!o.err){o.slow=true;R()}},10000);await putMember(code);poll(code)}catch(e){o.err='x';R()}}
+async function putMember(code){const o=T[code];if(!o||!o.key)return;try{await api(code,'PUT','member/'+UID,{b:await enc(o.key,JSON.stringify({name:S.name}))})}catch(e){}}
+async function tPut(code,id,obj){const o=T[code];if(!o||!o.key)throw 0;await api(code,'PUT','item/'+(id||rid()),{b:await enc(o.key,JSON.stringify(obj))});poll(code)}
+async function tDel(code,id){await api(code,'DELETE','item/'+id);poll(code)}
+async function tDo(f){try{await f()}catch(e){toast(e&&e.status===413?'Tim sudah penuh (maksimal 500 kegiatan).':'Gagal menyimpan ke tim. Cek internet lalu coba lagi.');R()}}
+const scopes=()=>[['me','Pribadi']].concat(DB&&UID?[[S.code,'Tim saya']].concat(S.joined.map(c=>[c,'Tim '+c.slice(0,4)])):[]);
+const todosOf=sc=>sc=='me'?S.todos.map((t,i)=>({...t,src:'me',id:i})):((T[sc]||{items:[]}).items.filter(x=>x.k=='t').sort((a,b)=>a.c-b.c).map(x=>({...x,src:sc})));
+const eventsOf=sc=>sc=='me'?S.events.map(e=>({...e,src:'me'})):((T[sc]||{items:[]}).items.filter(x=>x.k=='e').map(x=>({...x,src:sc})));
+const allEv=()=>scopes().flatMap(([c])=>eventsOf(c)).concat(GE);
+const tagOf=sc=>sc=='me'?'Pribadi':sc=='g'?'Google':(sc==S.code?'Tim saya':'Tim '+sc.slice(0,4));
+const boardOf=sc=>sc=='me'?S.board.map((x,i)=>({...x,src:'me',id:i})):((T[sc]||{items:[]}).items.filter(x=>x.k=='b').sort((a,b)=>a.c-b.c).map(x=>({...x,src:sc})));
+const notesOf=sc=>sc=='me'?S.notes.map((x,i)=>({...x,src:'me',id:i})):((T[sc]||{items:[]}).items.filter(x=>x.k=='n').map(x=>({...x,src:sc})));
+function setSub(i){csub=i;R()}
+function addB(){const v=$('bi').value.trim();if(!v||!canWrite())return;$('bi').value='';if(scope=='me'){S.board.push({t:v,col:0,c:Date.now()});save();R()}else tDo(()=>tPut(scope,null,{k:'b',t:v,col:0,c:Date.now(),by:S.name}))}
+function mvB(src,id,d){const x=boardOf(src).find(b=>b.id==id);if(!x)return;const col=Math.max(0,Math.min(2,(x.col||0)+d));if(col==(x.col||0))return;if(src=='me'){S.board[id].col=col;save();R();return}if(!canWrite())return;const{id:_i,src:_s,...o}=x;o.col=col;tDo(()=>tPut(src,id,o))}
+function delB(src,id){if(src=='me'){S.board.splice(id,1);save();R();return}if(!canWrite())return;tDo(()=>tDel(src,id))}
+function saveN(){const t=$('nt').value.trim(),x=$('nx').value.trim();if(!t&&!x)return toast('Tulis judul atau isi catatan');if(!canWrite())return;const o={k:'n',t:t||'Tanpa judul',x,u:Date.now()};
+ if(scope=='me'){if(editN!==null&&S.notes[editN])Object.assign(S.notes[editN],o);else S.notes.push({...o,c:Date.now()});save()}
+ else{const ex=editN!==null?notesOf(scope).find(n=>n.id==editN):null,{id:_i,src:_s,...base}=ex||{c:Date.now()};tDo(()=>tPut(scope,ex?ex.id:null,{...base,...o,by:S.name}))}
+ editN=null;$('nt').value=$('nx').value='';R()}
+function editNote(src,id){const n=notesOf(src).find(x=>x.id==id);if(!n)return;scope=src;editN=id;R();$('nt').value=n.t;$('nx').value=n.x||'';$('nt').focus()}
+function cancelN(){editN=null;$('nt').value=$('nx').value='';R()}
+function delN(src,id){if(src=='me'){S.notes.splice(id,1);save()}else{if(!canWrite())return;tDo(()=>tDel(src,id))}if(editN==id)editN=null;R()}
+function setScope(c){scope=c;R()}
+function chips(){return scopes().length<2?'':scopes().map(([c,n])=>`<button class="chip ${c==scope?'on':''}" onclick="setScope('${c}')">${n}</button>`).join('')}
+function canWrite(){if(scope!='me'&&CAN===false){toast('Akunmu hanya bisa melihat tim ini.');return false}return true}
+function addT(){const v=$('ni').value.trim();if(!v||!canWrite())return;$('ni').value='';
+ if(scope=='me'){S.todos.push({t:v,d:0,date:key(today)});save();R()}else tDo(()=>tPut(scope,null,{k:'t',t:v,d:0,date:key(today),c:Date.now(),by:S.name}))}
+function tog(src,id){if(src=='me'){S.todos[id].d^=1;save();R();return}if(!canWrite())return;const x=T[src].items.find(i=>i.id==id);if(!x)return;const{id:_,...o}=x;o.d=o.d?0:1;tDo(()=>tPut(src,id,o))}
+function del(src,id){if(src=='me'){S.todos.splice(id,1);save();R();return}if(!canWrite())return;tDo(()=>tDel(src,id))}
+function addE(){const n=$('en').value.trim();if(!n||!canWrite())return;const time=$('et').value||'09:00';$('en').value='';
+ if(scope=='me'){S.events.push({date:sel,time,n,imp:1});save();R()}else tDo(()=>tPut(scope,null,{k:'e',date:sel,time,n,imp:1,c:Date.now(),by:S.name}))}
+function delE(src,id){if(src=='me'){S.events.splice(id,1);save();R();return}if(!canWrite())return;tDo(()=>tDel(src,id))}
+let GE=(S.gcache||[]).map(x=>({...x})),gOpen=false,gMsg='',gBusy=false,gpHtml='';
+async function fetchG(){if(!S.ical||gBusy)return;gBusy=true;
+ try{const r=await fetch('/kopi-api/ical',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:S.ical})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Gagal mengambil kalender');
+  GE=j.events.map(e=>{if(e.allDay)return{date:e.s,time:'00:00',ad:1,n:e.n,src:'g'};const d=new Date(e.s);return{date:key(d),time:pad(d.getHours())+':'+pad(d.getMinutes()),n:e.n,src:'g'}});S.gcache=GE;S.gat=Date.now();save();gMsg=''}
+ catch(e){gMsg=e.message||'Gagal mengambil kalender'}gBusy=false;R()}
+function gToggle(){gOpen=!gOpen;R()}
+function gConnect(){const v=$('gu').value.trim();if(!v)return toast('Tempel alamat rahasia iCal dulu');S.ical=v;save();gOpen=false;toast('Mengambil jadwal…');fetchG()}
+function gOff(){S.ical='';S.gcache=[];GE=[];gMsg='';gOpen=false;save();R();toast('Google Kalender diputus')}
+const gUrl=e=>{const[y,m,d]=e.date.split('-');let a,b;if(e.ad){const nx=new Date(+y,+m-1,+d+1);a=y+m+d;b=nx.getFullYear()+pad(nx.getMonth()+1)+pad(nx.getDate())}else{const[h,mi]=e.time.split(':'),en=new Date(+y,+m-1,+d,+h+1,+mi);a=y+m+d+'T'+h+mi+'00';b=en.getFullYear()+pad(en.getMonth()+1)+pad(en.getDate())+'T'+pad(en.getHours())+pad(en.getMinutes())+'00'}return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.n)+'&dates='+a+'/'+b};
+function mo(n){vm=new Date(vm.getFullYear(),vm.getMonth()+n,1);R()}
+function pick(k){sel=k;R()}
+function saveP(){if($('nn').value.trim())S.name=$('nn').value.trim();if($('ne').value.trim())S.email=$('ne').value.trim();save();Object.keys(T).forEach(putMember);R();toast('Profil disimpan')}
+function cp(){try{navigator.clipboard.writeText(fc(S.code))}catch(e){}toast('Kode '+fc(S.code)+' disalin')}
+function join(){
+ const c=nc($('ci').value);if(c.length!==8)return toast('Kode harus 8 huruf atau angka');if(c==S.code)return toast('Itu kode timmu sendiri');
+ if(!S.joined.includes(c))S.joined.push(c);$('ci').value='';save();openTeam(c);scope=c;R();toast('Bergabung ke tim '+fc(c))}
+function leave(c){S.joined=S.joined.filter(x=>x!=c);const o=T[c];if(o){if(o.tid)api(c,'DELETE','member/'+UID).catch(()=>{});delete T[c]}if(scope==c)scope='me';save();R();toast('Keluar dari tim')}
+const link=()=>location.href.split('#')[0];
+const msg=()=>`Ayo kolaborasi di Kopi Kegiatan ☕ Buka tab Profil → Masukkan kode kolaborasi, lalu isi kode: ${fc(S.code)}\n${link()}`;
+function inv(){const n=$('iv').value.trim();if(!n)return toast('Isi nama teman dulu');S.invited=(S.invited||[]);S.invited.push({n,t:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'})});$('iv').value='';save();R();toast('Undangan untuk '+n+' dicatat. Kirim lewat tombol di bawah')}
+async function shr(){try{if(navigator.share){await navigator.share({title:'Kopi Kegiatan',text:msg()});return}}catch(e){if(e.name=='AbortError')return}try{await navigator.clipboard.writeText(msg())}catch(e){}toast('Pesan undangan disalin')}
+function R(){
+ if(!scopes().some(([c])=>c==scope))scope='me';
+ const tk=key(today),ev=allEv().filter(e=>e.date==tk).sort((a,b)=>a.time.localeCompare(b.time));
+ $('imp').innerHTML=ev.filter(e=>e.imp||e.src=='g').map(e=>`<div class="ev">🕒 ${e.ad?'Seharian':e.time} — ${esc(e.n)}${e.src!='me'?' <small>· '+tagOf(e.src)+'</small>':''}</div>`).join('')||'<div class="ev">Tidak ada jadwal penting hari ini.</div>';
+ $('sc0').innerHTML=$('sc1').innerHTML=chips();
+ const td=todosOf(scope),all=td.length>0&&td.every(t=>t.d);
+ $('quote').textContent=all?'Hore! Semua kegiatan selesai, saatnya ngopi santai 🎉':Q[today.getDate()%Q.length];
+ ['logo','m1','pmas'].forEach(i=>$(i).innerHTML=cup(all?2:0));
+ const to=T[scope],ld=scope!='me'&&to&&!to.loaded&&!to.err?`<p class="tag">${to.slow?'Belum bisa terhubung ke data tim. Mungkin data belum yang terbaru.':'Memuat tim…'}</p>`:'';
+ $('tl').innerHTML=ld+(td.map(t=>`<div class="todo ${t.d?'d':''}"><input type="checkbox" ${t.d?'checked':''} onchange="tog('${t.src}','${t.id}')"><span>${esc(t.t)}${t.by&&t.src!='me'?' <span class="by">· '+esc(t.by)+'</span>':''}</span><button class="x" aria-label="Hapus" onclick="del('${t.src}','${t.id}')">✕</button></div>`).join('')||(ld?'':'<div class="empty"><div class="mas">'+cup(1)+'</div>Zzz... belum ada kegiatan.<br>Yuk tambah yang pertama ☕</div>'));
+ $('mt').textContent=vm.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ const AE=allEv();let h=['M','S','S','R','K','J','S'].map(d=>`<b>${d}</b>`).join('');
+ const f=vm.getDay(),n=new Date(vm.getFullYear(),vm.getMonth()+1,0).getDate();
+ for(let i=0;i<f;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const k=key(new Date(vm.getFullYear(),vm.getMonth(),d));
+  h+=`<button class="${k==tk?'t ':''}${k==sel?'s ':''}${AE.some(e=>e.date==k)?'h':''}" onclick="pick('${k}')">${d}</button>`}
+ $('cal').innerHTML=h;
+ $('sync').textContent=gOpen?'✖ Tutup':(S.ical?'✅ Google Kalender terhubung':'🔄 Hubungkan Google Kalender');
+ const gh=(gOpen?(S.ical?`<div class="card"><p class="tag">Terhubung${S.gat?' · diperbarui '+new Date(S.gat).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}. Jadwal Google tampil di sini dan hanya bisa dibaca.</p><div class="row"><button class="btn" onclick="fetchG()">Perbarui sekarang</button><button class="btn o" onclick="gOff()">Putuskan</button></div></div>`:`<div class="card"><p class="tag">1) Buka calendar.google.com di web.<br>2) Setelan, pilih kalendermu, lalu Integrasikan kalender.<br>3) Salin <b>Alamat rahasia dalam format iCal</b> dan tempel di bawah. Jangan bagikan alamat ini.</p><input id="gu" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"><button class="btn" style="margin-top:8px;width:100%" onclick="gConnect()">Hubungkan</button></div>`):'')+(gMsg?`<div class="warn">${esc(gMsg)}</div>`:'');
+ if(gh!==gpHtml){gpHtml=gh;$('gp').innerHTML=gh}
+ const se=AE.filter(e=>e.date==sel).sort((a,b)=>a.time.localeCompare(b.time));
+ $('dh').textContent=(sel==tk?'Jadwal hari ini':'Jadwal '+sel);
+ $('ev').innerHTML=se.map(e=>`<div class="ev2"><i>${e.ad?'Seharian':e.time}</i><span>${esc(e.n)} <span class="by">· ${e.src=='me'?'Pribadi':tagOf(e.src)+(e.by?' · '+esc(e.by):'')}</span></span>${e.src=='g'?'':`<a aria-label="Tambah ke Google Kalender" title="Tambah ke Google Kalender" target="_blank" rel="noopener" href="${gUrl(e)}" style="text-decoration:none;font-size:16px">📅</a><button class="x" aria-label="Hapus jadwal" onclick="delE('${e.src}','${e.src=='me'?S.events.findIndex(x=>x.date==e.date&&x.time==e.time&&x.n==e.n):e.id}')">✕</button>`}</div>`).join('')||'<p class="tag">Tidak ada jadwal.</p>';
+ $('cs').innerHTML=[['Tim','🧋'],['Papan','🧾'],['Catatan','📓']].map((t,i)=>`<button class="chip ${i==csub?'on':''}" onclick="setSub(${i})">${t[1]} ${t[0]}</button>`).join('');
+ [0,1,2].forEach(i=>$('cp'+i).style.display=i==csub?'block':'none');$('sc2').innerHTML=$('sc3').innerHTML=chips();
+ const so=T[scope],ld2=scope!='me'&&so&&!so.loaded&&!so.err?'<p class="tag">Memuat tim…</p>':'',bd=boardOf(scope);
+ $('bd').innerHTML=ld2+['📝 Rencana','☕ Dikerjakan','✅ Selesai'].map((cn,ci)=>{const L=bd.filter(b=>(b.col||0)==ci);return `<div class="col"><h3>${cn} (${L.length})</h3>${L.map(b=>`<div class="kc">${ci>0?`<button aria-label="Mundur" onclick="mvB('${b.src}','${b.id}',-1)">‹</button>`:''}<span>${esc(b.t)}${b.by&&b.src!='me'?' <span class="by">· '+esc(b.by)+'</span>':''}</span>${ci<2?`<button aria-label="Maju" onclick="mvB('${b.src}','${b.id}',1)">›</button>`:''}<button class="x" aria-label="Hapus" onclick="delB('${b.src}','${b.id}')">✕</button></div>`).join('')||'<p class="tag">Kosong.</p>'}</div>`}).join('');
+ $('nh').textContent=editN!==null?'✏️ Edit catatan':'📓 Catatan';$('nc').style.display=editN!==null?'':'none';
+ $('nl').innerHTML=ld2+(notesOf(scope).sort((a,b)=>(b.u||0)-(a.u||0)).map(n=>`<div class="card"><b>${esc(n.t)}</b>${n.by&&n.src!='me'?' <span class="by">· '+esc(n.by)+'</span>':''}<div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;font-size:14px">${esc(n.x||'')}</div><div class="row" style="margin-top:8px"><button class="btn o" onclick="editNote('${n.src}','${n.id}')">✏️ Edit</button><button class="btn o" onclick="delN('${n.src}','${n.id}')">🗑 Hapus</button></div></div>`).join('')||'<p class="tag">Belum ada catatan.</p>');
+ $('cstat').innerHTML=Object.values(T).some(o=>o.err)?'<div class="warn">Tidak bisa terhubung ke server. Perubahan tim muncul setelah koneksi kembali.</div>':'';
+ const gs=DB&&UID?[[S.code,'Saya + tim',1]].concat(S.joined.map(c=>[c,'Tim '+fc(c),0])):[];
+ $('grp').innerHTML=gs.map(([c,t,mine])=>{const o=T[c]||{members:[],items:[]},ms=o.members.map(m=>({n:m.name||'Anggota',me:m.id==UID}));if(!ms.some(m=>m.me)&&UID)ms.push({n:S.name,me:1});
+  return `<div class="card"><b>${esc(t)}</b> <span class="tag">kode ${fc(c)}</span> <span class="tag">· ${o.items.length} kegiatan</span>
+  ${o.err?'<p class="tag">Tidak bisa membaca data tim ini ('+esc(o.err)+').</p>':''}
+  ${ms.map(m=>`<div class="mem"><div class="av" style="width:32px;height:32px;font-size:14px">${esc(m.n[0]||'?')}</div>${esc(m.n)}${m.me?' (kamu)':''}</div>`).join('')}
+  ${mine?'<p class="tag">Bagikan kode dari tab Profil agar teman bisa bergabung.</p>':`<button class="btn o" style="margin-top:6px" onclick="leave('${c}')">Keluar dari tim</button>`}</div>`}).join('')||'<p class="tag">Belum ada tim.</p>';
+ $('my').textContent=fc(S.code);
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(msg());$('ml').href='mailto:?subject='+encodeURIComponent('Undangan kolaborasi Kopi Kegiatan')+'&body='+encodeURIComponent(msg());
+ $('il').innerHTML=(S.invited||[]).map(i=>`<div class="mem">💌 ${esc(i.n)} <span class="tag">· menunggu · ${i.t}</span></div>`).join('');
+ $('jl').innerHTML=S.joined.map(c=>`<div class="mem">☕ ${fc(c)}</div>`).join('')||'<p class="tag">Belum ada.</p>';
+ $('pn').textContent=S.name;$('pe').textContent=S.email;
+ const A=scopes().flatMap(([c])=>todosOf(c)),dn=A.filter(t=>t.d).length;
+ $('st').innerHTML=`<div class="mem">✅ Selesai: ${dn} dari ${A.length} kegiatan</div><div class="mem">📅 Jadwal: ${AE.length}</div>`;
+}
+function cup(sl){const e=sl==2?'<path d="M34 58q6-9 12 0M54 58q6-9 12 0" fill="none" stroke="#2b1d14" stroke-width="3.5" stroke-linecap="round"/>':sl?'<path d="M34 56h10M56 56h10" stroke="#2b1d14" stroke-width="3.5" stroke-linecap="round"/>':'<circle cx="40" cy="56" r="4" fill="#2b1d14"/><circle cx="60" cy="56" r="4" fill="#2b1d14"/><circle cx="41.5" cy="54.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="54.5" r="1.3" fill="#fff"/>';const m=sl==2?'<path d="M41 64h18q-2 12-9 12t-9-12z" fill="#2b1d14"/><path d="M45 71q5 3 10 0" fill="none" stroke="#f4a6a0" stroke-width="2.5" stroke-linecap="round"/>':sl?'<ellipse cx="50" cy="68" rx="3" ry="3.5" fill="#2b1d14"/>':'<path d="M43 65q7 8 14 0" fill="none" stroke="#2b1d14" stroke-width="3" stroke-linecap="round"/>';return '<svg viewBox="0 0 100 100" aria-hidden="true"><path class="sm" d="M38 24q-7-8 0-15" fill="none" stroke="#c8a27a" stroke-width="4" stroke-linecap="round"/><path class="sm" d="M54 24q-7-8 0-15" fill="none" stroke="#c8a27a" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="90" rx="36" ry="7" fill="#e9d5bb" stroke="#6f4e37" stroke-width="3"/><path d="M80 46q17 0 14 15-3 12-17 10" fill="none" stroke="#6f4e37" stroke-width="5" stroke-linecap="round"/><path d="M20 34h60v26q0 27-30 27T20 60z" fill="#fff7ec" stroke="#6f4e37" stroke-width="4" stroke-linejoin="round"/><ellipse cx="50" cy="34" rx="30" ry="7" fill="#6f4e37"/><ellipse cx="32" cy="66" rx="5" ry="3.5" fill="#f4a6a0"/><ellipse cx="68" cy="66" rx="5" ry="3.5" fill="#f4a6a0"/>'+e+m+(sl==2?'<text x="2" y="22" font-size="16">✨</text><text x="78" y="20" font-size="16">✨</text>':'')+'</svg>'}
+$('t3').insertBefore($('dr'),$('t3').children[2]);
+['logo','m1','pmas'].forEach(i=>$(i).innerHTML=cup());
+R();go(0);
+[S.code].concat(S.joined).forEach(openTeam);setInterval(pollAll,8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pollAll();if(S.ical&&Date.now()-(S.gat||0)>300000)fetchG()}});if(S.ical)fetchG();setInterval(()=>{if(S.ical&&!document.hidden)fetchG()},900000);
+</script></body></html>
