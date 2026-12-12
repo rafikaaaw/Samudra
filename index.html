@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Task Hub</title>
+<style>
+:root{--bg:#f6efe6;--ink:#1d2a33;--mut:#6b7a84;--line:#e0d6c8;--card:#fff;--cof:#6f4e37;--cof2:#c8a27a;--sea:#0b4f6c;--sea2:#12a3b0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171c;--ink:#eef3f5;--mut:#9fb0ba;--line:#26343d;--card:#18232a;--cof:#c8a27a;--cof2:#8a6240;--sea:#2cc4d1;--sea2:#0a3b54}}
+:root[data-theme="dark"]{--bg:#10171c;--ink:#eef3f5;--mut:#9fb0ba;--line:#26343d;--card:#18232a;--cof:#c8a27a;--cof2:#8a6240;--sea:#2cc4d1;--sea2:#0a3b54}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sea2);outline-offset:2px}
+.view{display:none;height:100%;flex-direction:column}
+.view.on{display:flex}
+/* loading */
+#load{align-items:center;justify-content:center;gap:18px;text-align:center}
+#load .cupwave{width:120px;height:120px;position:relative}
+#load svg{width:100%;height:100%;display:block}
+.bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.w1{animation:drift 3s linear infinite}
+@keyframes drift{to{transform:translateX(-40px)}}
+#load h1{margin:0;font-size:26px;letter-spacing:.3px}
+.bar{width:180px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cof),var(--sea));border-radius:8px;animation:fill 1.8s ease-out forwards}
+@keyframes fill{to{width:100%}}
+#load p{margin:0;color:var(--mut);font-size:14px}
+/* menu */
+#menu{padding:28px 18px;justify-content:center;gap:14px;max-width:480px;width:100%;margin:0 auto}
+#menu h1{margin:0 0 4px;font-size:26px}
+#menu p.s{margin:0 0 10px;color:var(--mut)}
+.opt{border:0;border-radius:26px;padding:22px 20px;text-align:left;color:#fff;display:flex;align-items:center;gap:16px;min-height:132px;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .15s}
+.opt:active{transform:scale(.98)}
+.opt .em{font-size:46px;flex:none}
+.opt b{display:block;font-size:22px}
+.opt span.d{display:block;opacity:.9;font-size:14px;margin-top:4px}
+.opt.my{background:linear-gradient(135deg,#6f4e37,#a9784f)}
+.opt.st{background:linear-gradient(135deg,#0b4f6c,#12a3b0)}
+/* app frame */
+#top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+#top button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700}
+#top b{font-size:15px}
+#fr{flex:1;width:100%;border:0;background:var(--bg)}
+@media(prefers-reduced-motion:reduce){.bob,.w1,.bar i{animation:none}.bar i{width:100%}}
+</style></head><body>
+<section class="view on" id="load" aria-live="polite">
+ <div class="cupwave bob"><svg viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M26 40h60v30q0 30-30 30T26 70z" fill="#fff7ec" stroke="#6f4e37" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M86 50q18 0 15 15-3 12-17 10" fill="none" stroke="#6f4e37" stroke-width="5" stroke-linecap="round"/>
+  <clipPath id="c"><path d="M28 62h56v10q0 26-28 26T28 72z"/></clipPath>
+  <g clip-path="url(#c)"><path class="w1" d="M-20 70q10-8 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0V110H-20z" fill="#12a3b0"/></g>
+  <path d="M44 30q-6-8 0-14M62 30q-6-8 0-14" fill="none" stroke="#c8a27a" stroke-width="4" stroke-linecap="round"/>
+ </svg></div>
+ <h1>Task Hub</h1>
+ <div class="bar" role="progressbar" aria-label="Memuat"><i></i></div>
+ <p>Menyiapkan tugasmu…</p>
+</section>
+<section class="view" id="menu">
+ <h1>Mau buka yang mana?</h1>
+ <p class="s">Pilih ruang kerjamu hari ini.</p>
+ <button class="opt my" onclick="openApp('my-task')"><span class="em" aria-hidden="true">☕</span><span><b>My Task</b><span class="d">Kopi Kegiatan: to-do, jadwal, papan, dan catatan tim</span></span></button>
+ <button class="opt st" onclick="openApp('student-task')"><span class="em" aria-hidden="true">🌊</span><span><b>Student Task</b><span class="d">Samudra Tugas: tugas sekolah per mata pelajaran, untuk siswa</span></span></button>
+</section>
+<section class="view" id="appv">
+ <div id="top"><button onclick="toMenu()" aria-label="Kembali ke menu">‹ Menu</button><b id="ttl"></b></div>
+ <iframe id="fr" title="Aplikasi" allow="clipboard-write; web-share"></iframe>
+</section>
+<script>
+var APPS={"my-task":{t:"☕ Kopi Kegiatan",u:"/kopi/"},"student-task":{t:"🌊 Samudra Tugas",u:"/samudra/"}};
+function show(id){["load","menu","appv"].forEach(function(v){document.getElementById(v).classList.toggle("on",v===id)})}
+function openApp(k){var a=APPS[k];if(!a)return;document.getElementById("ttl").textContent=a.t;document.getElementById("fr").src=a.u;show("appv");if(location.hash!=="#"+k)location.hash=k}
+function toMenu(){document.getElementById("fr").src="about:blank";show("menu");if(location.hash)location.hash="menu"}
+var ready=false;
+function route(){if(!ready)return;var k=location.hash.slice(1);if(APPS[k])openApp(k);else show("menu")}
+window.addEventListener("hashchange",route);
+setTimeout(function(){ready=true;route()},1900);
+</script>
+</body></html>
